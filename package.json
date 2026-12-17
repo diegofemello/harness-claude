@@ -1,0 +1,15 @@
+{
+  "name": "harness-claude",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Harness de IA para Claude Code: AGENTS.md, hooks, skills e subagentes com portões de evidência.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test \".claude/hooks/testes/*.test.mjs\" \"tools/*.test.mjs\"",
+    "check:travas": "node tools/check-travas.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
