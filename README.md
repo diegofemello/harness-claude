@@ -67,6 +67,10 @@ No projeto original, o harness tem 11 hooks, 19 skills e 6 subagentes, e o guia 
 (37 hooks, 24 catracas, 2 permissões e 91 regras assumidas como "não dá"). A bateria do hook de
 bloqueios de lá tem 570 casos, cada um nascido de um erro que aconteceu de verdade.
 
+## Autor
+
+Diego Mello · [diegomello.me/harness](https://diegomello.me/harness) · [LinkedIn](https://www.linkedin.com/in/diegofemello/) · [GitHub](https://github.com/diegofemello)
+
 ## Licença
 
 MIT
