@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Hook UserPromptSubmit: quando a mensagem do dono soa como CORREÇÃO de erro da IA
-// ("errou", "já falei", "quebrou de novo"), injeta o lembrete de que o erro tem de virar
-// trava de máquina (hook, catraca, lint) ou `trava: não dá — <motivo>` no guia.
+// ("errou", "já falei", "quebrou de novo"), injeta um lembrete curto: corrigir, e só o erro
+// que se repete vira trava de máquina (hook, catraca, lint) ou `trava: não dá — <motivo>` no
+// guia. Tropeço de uma sessão não vira regra: cada regra pesa em toda sessão seguinte.
 // Pedido de repetição ("rode de novo o teste") não é correção: "de novo" só conta colado a
 // verbo de falha. Envelope de subagente/notificação chega como prompt e é ignorado.
 
@@ -38,11 +39,10 @@ export function soaComoCorrecao(texto) {
 }
 
 const LEMBRETE = [
-  'CORREÇÃO DO DONO detectada: isto é erro recorrente da IA.',
-  '1. Corrija o erro agora.',
-  '2. Antes de encerrar, proponha a TRAVA DE MÁQUINA (hook em .claude/hooks, catraca, regra de lint) que impede a repetição;',
-  '   se não dá, registre `trava: não dá — <motivo>` no guia, ao lado do ⛔.',
-  'Uma nota na memória NÃO basta.',
+  'O dono apontou um erro: corrija primeiro.',
+  'Se o erro já aconteceu antes ou tende a voltar em outras sessões, proponha antes de encerrar a trava de máquina',
+  '(hook em .claude/hooks, catraca, regra de lint) ou registre `trava: não dá — <motivo>` no guia, ao lado do ⛔:',
+  'nota na memória não impede a repetição. Tropeço de uma sessão só não vira regra nova, porque cada regra pesa em toda sessão seguinte.',
 ].join('\n');
 
 async function main() {

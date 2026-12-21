@@ -30,15 +30,21 @@ Toda proibição diz qual trava a aplica. Sem trava, é desejo, não regra; a ca
 O agente fecha com: (1) specs afetados verdes, saída colada; (2) typecheck dos pacotes tocados;
 (3) a catraca específica que a mudança toca; (4) `npm run check:travas` quando mexeu num guia.
 
-## Trabalho grande = subagentes
+## Quando delegar a subagentes
 
-A sessão principal orquestra; quem constrói é o `executor`, quem tenta refutar é o `revisor`.
-Antes de delegar, abra a skill `orquestrar-subagentes`: o despacho tem 5 partes e o subagente
-não herda a conversa.
+Delegar custa: cada subagente relê o contexto, re-explora e devolve um relatório que a sessão relê.
+Faça direto o que cabe em poucas chamadas de ferramenta ou numa mudança de poucos arquivos já
+entendida, com o mesmo portão. Delegue quando o trabalho se parte em pedaços grandes e
+independentes, quando a leitura encheria o contexto, ou para implementação longa e bem
+especificada no `executor` (modelo mais barato). O `revisor` entra em todo trabalho do `executor`
+e em mudança de risco (dinheiro, segurança, concorrência, contrato entre serviços, muitos arquivos).
+Ao delegar, abra a skill `orquestrar-subagentes`: o despacho tem 5 partes e o subagente não herda
+a conversa.
 
 ## Perguntas de controle
 
 1. Pode commitar? → não dentro do workspace.
 2. Pode rodar a suíte inteira? → não como portão; só os specs afetados.
 3. Quando algo está pronto? → com a saída do comando colada, e tela vista no navegador.
-4. Errei de novo a mesma coisa. E agora? → vira trava de máquina, não nota.
+4. Errei de novo a mesma coisa. E agora? → vira trava de máquina, não nota. Tropeço de uma vez só não vira regra.
+5. Vale delegar? → só quando o trabalho se divide ou é longo; o pequeno se faz direto, com o mesmo portão.

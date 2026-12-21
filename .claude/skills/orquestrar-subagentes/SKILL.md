@@ -5,9 +5,11 @@ description: Use ao despachar subagentes - antes de delegar implementação, ver
 
 # Orquestrar subagentes
 
-A sessão principal ORQUESTRA, integra e decide; quem constrói e verifica são subagentes. Inline só
-o trivial (um arquivo, minutos). Subagente **não herda** a conversa, a memória nem as skills da
-sessão: o despacho carrega tudo.
+Delegar custa: cada subagente relê o contexto, re-explora e devolve um relatório que a sessão
+relê. Faça direto o que é pequeno e já entendido, com o mesmo portão. Delegue quando o trabalho se
+parte em pedaços grandes e independentes, quando a leitura encheria o contexto, ou para
+implementação longa e bem especificada num modelo mais barato. Subagente **não herda** a conversa,
+a memória nem as skills da sessão: o despacho carrega tudo.
 
 ## Frota (`.claude/agents/`)
 
@@ -15,7 +17,7 @@ sessão: o despacho carrega tudo.
 |---|---|
 | `explorador` | localiza e mapeia, somente leitura; não julga |
 | `executor` | constrói: feature, conserto, migração, refatoração |
-| `revisor` | tenta refutar o trabalho antes do "pronto", em uma rodada |
+| `revisor` | tenta refutar o trabalho antes do "pronto", em uma rodada; entra em todo trabalho do `executor` e em mudança de risco |
 
 ## Contrato de despacho (todo prompt de construção tem estas 5 partes)
 
@@ -26,7 +28,7 @@ sessão: o despacho carrega tudo.
 4. **Skills a abrir, nomeadas.** Disparo automático não é garantia.
 5. **Contexto que só a sessão principal tem**: decisões do dono, armadilhas já conhecidas.
 
-## Pipeline
+## Pipeline (quando o trabalho vai para a frota)
 
 ```
 explorador (se o território é incerto)

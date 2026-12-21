@@ -1,6 +1,8 @@
 // Hooks de conduta: evidência antes de "verde" e correção do dono que vira trava.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { afirmaVerde, temExecucaoDeShell } from '../exige-evidencia.mjs';
 import { soaComoCorrecao, textoDoDono } from '../correcao-vira-trava.mjs';
 import { defeitos } from '../pos-edicao.mjs';
@@ -31,6 +33,16 @@ test('correcao-vira-trava: envelope de subagente não conta como fala do dono', 
   const prompt = '<agent-message from="x">você errou de novo</agent-message> pode seguir';
   assert.equal(textoDoDono(prompt), 'pode seguir');
   assert.equal(soaComoCorrecao(textoDoDono(prompt)), false);
+});
+
+test('correcao-vira-trava: o lembrete pede trava só quando o erro se repete', () => {
+  const hook = fileURLToPath(new URL('../correcao-vira-trava.mjs', import.meta.url));
+  const r = spawnSync(process.execPath, [hook], { input: JSON.stringify({ prompt: 'errou de novo' }), encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const texto = JSON.parse(r.stdout).hookSpecificOutput.additionalContext;
+  assert.match(texto, /já aconteceu antes ou tende a voltar/);
+  assert.match(texto, /tropeço de uma sessão só não vira regra/i);
+  assert.doesNotMatch(texto, /isto é erro recorrente/i);
 });
 
 test('pos-edicao: CRLF é devolvido, LF passa', () => {
